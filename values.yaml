@@ -55,6 +55,14 @@ deployment:
       tag: ''
       pullPolicy: 'IfNotPresent'
 
+    # Override the image's ENTRYPOINT (command) and CMD (args). Empty keeps the
+    # image defaults.
+    command: []
+      # - '/bin/sh'
+    args: []
+      # - '-c'
+      # - 'exec /app/start.sh'
+
     # This also sets up a corresponding service
     ports:
       - name: 'http'
@@ -124,11 +132,19 @@ deployment:
 
   runtimeClassName:
 
+  # PriorityClass for the pod.
+  # Must already exist in cluster.
+  priorityClassName:
+
+  hostNetwork: false
+
+  dnsPolicy:
+
 persistentVolumeClaims: {}
   # app-config:
   #   name: 'my-config-pvc' # optional, uses key name by default
   #   volumeName: 'existing-pv-name' # optional, binds this claim to a specific PV
-  #   accessMode: 'ReadWriteOnce'
+  #   accessMode: 'ReadWriteOnce' # a single mode, or a list: [ 'ReadWriteMany' ]
   #   requestStorage: '1Gi'
   #   storageClassName: 'manual'
   #   selector: {}
@@ -199,3 +215,6 @@ metrics:
     interval: '4m'
     scrapeTimeout: '90s'
     path: '/metrics'
+    # Extra labels on the ServiceMonitor. A kube-prometheus-stack that selects
+    # only its own release needs its release label here to scrape this.
+    labels: {}

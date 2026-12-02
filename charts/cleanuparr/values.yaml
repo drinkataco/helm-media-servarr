@@ -41,6 +41,8 @@ deployment:
         value: '1000'
       - name: 'PUID'
         value: '1000'
+      - name: 'TZ'
+        value: 'UTC'
 
     livenessProbe:
       httpGet:
@@ -57,11 +59,15 @@ deployment:
     volumeMounts:
       - name: 'config'
         mountPath: '/config'
+      - name: 'downloads'
+        mountPath: '/downloads'
 
   volumes:
     config:
       persistentVolumeClaim:
         claimName: 'cleanuparr-config'
+    downloads:
+      emptyDir: {}
 
 persistentVolumeClaims:
   cleanuparr-config:

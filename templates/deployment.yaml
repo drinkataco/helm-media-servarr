@@ -64,7 +64,7 @@ spec:
                     {{- if $element.value }}
                   name: '{{ include "media-servarr-base.fullname" $context }}'
                     {{- else }}
-                  name: '{{ $element.ref }}'
+                  name: '{{ $element.ref | default (include "media-servarr-base.fullname" $context) }}'
                     {{- end }}
                   {{- end }}
                 {{- end }}
@@ -118,16 +118,28 @@ spec:
           {{- end }}
           image: '{{ .Values.deployment.container.image.repository }}:{{ .Values.deployment.container.image.tag | default .Chart.AppVersion }}'
           imagePullPolicy: '{{ .Values.deployment.container.image.pullPolicy }}'
+          {{- with .Values.deployment.container.command }}
+          command:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.deployment.container.args }}
+          args:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           ports:
             {{- range .Values.deployment.container.ports }}
               - name: '{{ .name }}'
                 protocol: '{{ .protocol }}'
                 containerPort: {{ .containerPort | default $context.Values.application.port }}
             {{- end }}
+          {{- with .Values.deployment.container.livenessProbe }}
           livenessProbe:
-            {{- toYaml .Values.deployment.container.livenessProbe | nindent 12 }}
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.deployment.container.readinessProbe }}
           readinessProbe:
-            {{- toYaml .Values.deployment.container.readinessProbe | nindent 12 }}
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           volumeMounts:
             {{- toYaml .Values.deployment.container.volumeMounts | nindent 12 }}
             {{- if $config }}
@@ -216,6 +228,12 @@ spec:
         - name: 'config-map-processed'
           emptyDir: {}
         {{- end }}
+      {{- if .Values.deployment.hostNetwork }}
+      hostNetwork: true
+      {{- end }}
+      {{- with .Values.deployment.dnsPolicy }}
+      dnsPolicy: '{{ . }}'
+      {{- end }}
       {{- with .Values.deployment.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
@@ -227,5 +245,8 @@ spec:
       {{- with .Values.deployment.tolerations }}
       tolerations:
         {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.deployment.priorityClassName }}
+      priorityClassName: '{{ . }}'
       {{- end }}
 {{- end }}

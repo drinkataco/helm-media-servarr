@@ -11,7 +11,6 @@ This README covers the basics of customising and installation
 * [Configuration](#configuration)
   * [Access](#access)
   * [Usage](#usage)
-  * [Ingress](#ingress)
   * [Metrics](#metrics)
   * [Advanced](#advanced)
 * [Upgrading](#upgrading)
@@ -47,32 +46,18 @@ This application is useful alongside [prowlarr](../prowlarr), allowing you to ac
 
 By default, the internal URL will be `http://flaresolverr.{namespace}.svc.cluster.local:8191`
 
-### Ingress
-
-Flaresolverr is typically consumed in-cluster (by Prowlarr etc.) rather than externally, but ingress is enabled by default. Override host and TLS as needed:
-
-```yaml
-ingress:
-  enabled: true
-  host: 'example.com'
-  tls:
-    # Your TLS settings...
-```
-
-Disable ingress entirely with `ingress.enabled: false` if you only need in-cluster access.
-
 ### Metrics
 
 Flaresolverr exposes Prometheus metrics natively (not via Exportarr). Enable it by setting the following environment variables on the container:
 
 ```yaml
 deployment:
-  ...
-  env:
-    - name: 'PROMETHEUS_ENABLED'
-      value: '1'
-    - name: 'PROMETHEUS_PORT'
-      value: '9702'
+  container:
+    env:
+      - name: 'PROMETHEUS_ENABLED'
+        value: '1'
+      - name: 'PROMETHEUS_PORT'
+        value: '9702'
 ```
 
 Metrics are then available on port `9702` (or whatever `PROMETHEUS_PORT` you set). To have Prometheus scrape them, install the [kube-prometheus](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack) chart first and add a `ServiceMonitor` for this Service.

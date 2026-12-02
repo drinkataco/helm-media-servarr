@@ -4,6 +4,9 @@
 [![Release](https://github.com/drinkataco/media-servarr/actions/workflows/release.yaml/badge.svg)](https://github.com/drinkataco/media-servarr/actions/workflows/release.yaml)
 [![App Update](https://github.com/drinkataco/media-servarr/actions/workflows/auto-update.yaml/badge.svg)](https://github.com/drinkataco/media-servarr/actions/workflows/auto-update.yaml)
 
+
+[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/media-servarr)](https://artifacthub.io/packages/search?repo=media-servarr)
+
 ![media-servarr](./icon.png)
 
 A collection of Helm charts for self-hosted media - primarily built around the [Servarr](https://wiki.servarr.com/) family of charts, with some complementary charts here and there.
@@ -96,3 +99,5 @@ application:
         <ApiKey>$apiKey</ApiKey>
       </Config>
 ```
+
+Substitution is done with `sed`, so a secret value must be single-line — `&`, `/` and `\` are escaped for you, but an embedded newline will corrupt the rendered file. Charts that ship a `secrets` entry with an empty `value` expect you to supply one: set `value` inline or point `ref` at an existing Secret, or the pod will start without the key it needs.
