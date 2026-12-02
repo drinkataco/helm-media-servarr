@@ -67,6 +67,8 @@ deployment:
         value: '1000'
       - name: 'PUID'
         value: '1000'
+      - name: 'TZ'
+        value: 'UTC'
 
     # Additional volumeMounts on the output Deployment definition.
     volumeMounts:
@@ -80,6 +82,7 @@ deployment:
       persistentVolumeClaim:
         claimName: 'sabnzbd-config'
     downloads:
+      emptyDir: {}
 
 persistentVolumeClaims:
   sabnzbd-config:
@@ -91,7 +94,7 @@ ingress:
   enabled: true
 
 metrics:
-  enabled: true
+  enabled: false
   app: 'sabnzbd'
   port:
     number: 9707
