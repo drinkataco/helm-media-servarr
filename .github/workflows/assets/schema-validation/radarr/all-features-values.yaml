@@ -53,3 +53,6 @@ deployment:
       command: ['sh', '-c', 'sleep infinity']
   hostNetwork: true
   dnsPolicy: 'ClusterFirstWithHostNet'
+  dnsConfig:
+    nameservers:
+      - '10.2.0.1'

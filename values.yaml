@@ -140,6 +140,10 @@ deployment:
 
   dnsPolicy:
 
+  # Pod DNS configuration. Required when dnsPolicy is 'None', for example
+  # nameservers pointing at a VPN sidecar. Rendered only when set.
+  dnsConfig: {}
+
 persistentVolumeClaims: {}
   # app-config:
   #   name: 'my-config-pvc' # optional, uses key name by default
