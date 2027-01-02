@@ -141,7 +141,8 @@
         "runtimeClassName": { "type": ["string", "null"] },
         "priorityClassName": { "type": ["string", "null"] },
         "hostNetwork": { "type": ["boolean", "null"] },
-        "dnsPolicy": { "type": ["string", "null"], "enum": ["ClusterFirst", "ClusterFirstWithHostNet", "Default", "None", null] }
+        "dnsPolicy": { "type": ["string", "null"], "enum": ["ClusterFirst", "ClusterFirstWithHostNet", "Default", "None", null] },
+        "dnsConfig": { "type": ["object", "null"] }
       }
     },
 
